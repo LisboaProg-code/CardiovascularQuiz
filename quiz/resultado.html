@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultado</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="tela resultado">
+        <h1>Resultado</h1>
+        <div class="intro" style="padding:0;display:flex; justify-content:center;"><div class="desenho"><span class="coracao"><img src="../img/Avatar Pixelado Abraçando um Coração.png"></span></div></div>
+        <div class="placar">
+            <div class="ok"><strong id="acertou">0</strong>acertou</div>
+            <div class="erro"><strong id="errou">0</strong>errou</div>
+        </div>
+        <p class="msg" id="mensagem"></p>
+        <a class="btn" href="quiz.html">REFAZER QUIZ</a>
+        <a class="btn" href="index.html">INÍCIO</a>
+    </main>
+<script>
+  const r = JSON.parse(sessionStorage.getItem("quiz") || '{"acertos":0,"total":0}');
+  document.getElementById("acertou").textContent = r.acertos;
+  document.getElementById("errou").textContent = r.total - r.acertos;
+  const p = r.total ? r.acertos / r.total : 0;
+  document.getElementById("mensagem").textContent =
+    !r.total ? "Tem q fzr o quiz pra ver o resultado" :
+    p == 1 ? "100%%%%% AMOR PODE PEDIR OQ VC QUISER AMOR, E VEM UM 10ZAOOOOO EU TE AMOOO":
+    p >= .8 ? "MEUDEUS MEU AMOR, TU É A FODONA AMOR EU TE AMOOOO, TIROU 10 JA" :
+    p >= .5 ? "BOA MEU AMORZAO, TA EVOLUINDOOO, recompensa mil beijos" :
+    "Relaxa meu amor, fiz esse quiz justamente pra vc treinar bastante";
+</script>
+</body>
+</html>
