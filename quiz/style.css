@@ -340,3 +340,13 @@ textarea.justificar:focus{ outline:none; border-color:var(--roxo); }
 
 html{ scrollbar-width: none; }          /* Firefox */
 html::-webkit-scrollbar{ display:none; } /* Chrome, Edge, Safari */
+
+/* corrige a área branca no celular */
+html{ background:#18181b; min-height:100%; }
+body{
+  min-height:100dvh;
+  background-color:#18181b;
+  background-image:linear-gradient(180deg,#6c3bff 0,#6c3bff 220px,transparent 220px);
+  background-repeat:no-repeat;
+}
+.tela{ min-height:100dvh; }
